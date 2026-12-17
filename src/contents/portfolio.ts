@@ -41,15 +41,4 @@ export const PORTFOLIO: PortfolioProject[] = [
     description: "At NumberGroup I built and maintained modern, responsive UIs using React, TypeScript and Styled‑Components, managing state and data with Zustand and React Query. I implemented Web3 features via Wagmi and Viem, collaborated through Git and Jira.",
     techs: [ "REACT", "REACT_QUERY", "ZUSTAND" ]
   },
-  {
-    name: "Cor UI Kit",
-    companyName:"Cortesa",
-    image: "/images/projectCovers/cor-ui-kit.png",
-    color: "#356B7B",
-    url: "https://github.com/cortesa/cor-ui-kit",
-    description:
-      "This component library delivers a suite of modern, reusable UI elements built with React and TypeScript. It streamlines front‑end development by providing accessible components that integrate seamlessly into any project.",
-    techs: [ "REACT" ],
-    status: "in-progress",
-  },
 ]
