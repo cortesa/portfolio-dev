@@ -100,6 +100,8 @@ Tech stack order lives in `src/contents/techStack.ts`.
 
 ## Privacy and security
 
+- After a public-history cleanup, use a fresh clone or fetch and intentionally realign local branches. Do not merge the pre-cleanup history back into a public branch.
+
 - Treat this repository, its Git history, and everything sent to the browser as public. Never put the owner's personal email address in source files (including this guide), public assets, generated HTML or JavaScript, metadata, examples, or public project discussions. This also applies to other private contact details, credentials, and tokens.
 - Do not reintroduce a personal email link, even if it is encoded, split into strings, or assembled in client-side JavaScript. Keep the existing LinkedIn and GitHub contact links. If the owner approves a contact form, keep the destination address and mail credentials server-side, outside the repository and client build.
 - Before committing or pushing, verify that the effective Git author and committer use the owner's verified GitHub-provided no-reply address. If that is not configured, stop and ask before creating a commit. Do not change global Git settings.
