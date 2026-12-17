@@ -19,9 +19,8 @@ export const PORTFOLIO: PortfolioProject[] = [
     color: "#7C6BB3",
     url: "https://molelings.cortesa.net/",
     description:
-      "I built a mobile-first puzzle game inspired by Lemmings, with a custom Canvas 2D engine, destructible terrain, and pixel-based water simulation. Portrait levels and touch controls adapt the puzzle design to phones.",
+      "I built a mobile-first puzzle game inspired by Lemmings, with a custom Canvas 2D engine, destructible terrain, and pixel-based water simulation. Play through three worlds with portrait levels and touch controls designed for phones.",
     techs: [ "REACT", "CODEX" ],
-    status: "in-progress",
   },
   {
     name: "Yolorekt",
