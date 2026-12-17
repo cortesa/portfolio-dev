@@ -33,7 +33,7 @@ import ContactMe from './Contact.astro'
         pb-4 
         z-10
         `}>
-        With 8 years of experience building websites and apps. I focus on building clean, modern, and scalable solutions. I have a real passion for transforming legacy code into efficient, maintainable systems using the latest technologies.
+        <span data-experience-start-year="2017">I've been building websites and apps since 2017.</span> Over the past year, I've built AI agent workflows to automate development tasks. I focus on building maintainable apps and modernizing legacy code.
       </h2>
         <h2 class={`
         relative 
@@ -74,3 +74,14 @@ import ContactMe from './Contact.astro'
     `}
   src="./images/cortesa_avatar_cropped.png"
   />
+
+<script>
+  for (const element of document.querySelectorAll<HTMLElement>('[data-experience-start-year]')) {
+    const startYear = Number(element.dataset.experienceStartYear)
+    const years = new Date().getFullYear() - startYear
+
+    if (Number.isInteger(years) && years > 0) {
+      element.textContent = `I have ${years} ${years === 1 ? 'year' : 'years'} of experience building websites and apps.`
+    }
+  }
+</script>

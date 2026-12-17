@@ -2,6 +2,7 @@ import AstroIcon from "../icons/Astro.astro"
 import AtomJotaiIcon from "../icons/AtomJotai.astro"
 import ChainIcon from "../icons/Chain.astro"
 import ClaudeIcon from "../icons/Claude.astro"
+import CodexIcon from "../icons/Codex.astro"
 import CssIcon from "../icons/Css.astro"
 import DndKitIcon from "../icons/DndKit.astro"
 import ExpressIcon from "../icons/Express.astro"
@@ -50,6 +51,11 @@ export const TECHS = {
     name: "Claude",
     color: "#C96442",
     icon: ClaudeIcon,
+  },
+  CODEX: {
+    name: "Codex",
+    color: "#A99AFF",
+    icon: CodexIcon,
   },
   JOTAI: {
     name: "Jotai",

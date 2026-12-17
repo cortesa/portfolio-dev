@@ -84,7 +84,7 @@ Inactive portfolio card visual behavior:
 
 Tech stack order lives in `src/contents/techStack.ts`.
 
-- Current ordering places Sanity and Claude between TypeScript and Jotai.
+- Claude and Codex come first, in that order. Keep the remaining items in their existing order.
 - Tech metadata lives in `src/const/techs.ts`.
 - Icons should be local Astro components and generally use `fill="currentColor"` so `TechPill.astro` controls the color.
 - Current Sanity color: `#F03E2F`.
@@ -97,6 +97,13 @@ Tech stack order lives in `src/contents/techStack.ts`.
 - Avoid dead links, misleading buttons, or interactions that imply clickability without destination.
 - Make inactive content visually informative rather than disabled-looking.
 - Keep styling consistent with the dark theme and yellow accent language.
+
+## Privacy and security
+
+- Treat this repository, its Git history, and everything sent to the browser as public. Never put the owner's personal email address in source files (including this guide), public assets, generated HTML or JavaScript, metadata, examples, or public project discussions. This also applies to other private contact details, credentials, and tokens.
+- Do not reintroduce a personal email link, even if it is encoded, split into strings, or assembled in client-side JavaScript. Keep the existing LinkedIn and GitHub contact links. If the owner approves a contact form, keep the destination address and mail credentials server-side, outside the repository and client build.
+- Before committing or pushing, verify that the effective Git author and committer use the owner's verified GitHub-provided no-reply address. If that is not configured, stop and ask before creating a commit. Do not change global Git settings.
+- For contact or privacy changes, build the site and check the staged changes and generated output for accidental exposure, including contact links and metadata. Report the affected file or location without echoing any private value. If you find an exposure in published history, report it privately; do not rewrite history or force-push without explicit approval for that operation.
 
 ## Validation checklist
 

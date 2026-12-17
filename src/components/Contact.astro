@@ -2,7 +2,6 @@
 import SocialPill from "./SocialPill.astro"
 import LinkedInIcon from '../icons/LinkedIn.astro'
 import GithubIcon from '../icons/Github.astro'
-import MailIcon from '../icons/Mail.astro'
 ---
 
 <nav class={`
@@ -20,9 +19,5 @@ ${Astro.props.class}
         <SocialPill href="https://github.com/cortesa">
           <GithubIcon class="size-6" aria-hidden="true"/>
           Github
-        </SocialPill>
-        <SocialPill href="mailto:11801422+cortesa@users.noreply.github.com">
-          <MailIcon class="size-6" aria-hidden="true"/>
-          11801422+cortesa@users.noreply.github.com
         </SocialPill>
     </nav>

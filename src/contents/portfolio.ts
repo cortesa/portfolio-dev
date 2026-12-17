@@ -13,6 +13,17 @@ export type PortfolioProject = {
 
 export const PORTFOLIO: PortfolioProject[] = [
   {
+    name: "Molelings",
+    companyName: "Personal project",
+    image: "/images/projectCovers/molelings.webp",
+    color: "#7C6BB3",
+    url: "https://molelings.cortesa.net/",
+    description:
+      "I built a mobile-first puzzle game inspired by Lemmings, with a custom Canvas 2D engine, destructible terrain, and pixel-based water simulation. Portrait levels and touch controls adapt the puzzle design to phones.",
+    techs: [ "REACT", "CODEX" ],
+    status: "in-progress",
+  },
+  {
     name: "Yolorekt",
     companyName:"Yolorekt",
     image: "/images/projectCovers/Yolorekt.png",
