@@ -7,6 +7,7 @@ export type PortfolioProject = {
   color: string
   url?: string
   description: string
+  development?: { credit: string; milestone: string }
   techs: (keyof typeof TECHS)[]
   status?: "in-progress" | "completed" | "archived"
 }
@@ -15,6 +16,10 @@ export const PORTFOLIO: PortfolioProject[] = [
   {
     name: "Molelings",
     companyName: "Personal project",
+    development: {
+      credit: "Coded with help from Codex, an AI agent",
+      milestone: "About 32 hours to the three-world build",
+    },
     image: "/images/projectCovers/molelings.webp",
     color: "#7C6BB3",
     url: "https://molelings.cortesa.net/",
@@ -25,6 +30,10 @@ export const PORTFOLIO: PortfolioProject[] = [
   {
     name: "Last Bastion",
     companyName: "Personal project",
+    development: {
+      credit: "Coded with help from Codex, an AI agent",
+      milestone: "About 12 hours from concept to web release",
+    },
     image: "/images/projectCovers/last-bastion.webp",
     color: "#689E88",
     url: "https://dreamy-manatee-326dd9.netlify.app/",
