@@ -66,6 +66,12 @@ export function PortfolioCardIsland ({ project, children }: PortfolioProps) {
             </h3>
           </div>
         </div>
+        {project.development && (
+          <p className={clsx(style.development, expand && style.expandedDevelopment)}>
+            <span>{project.development.credit}</span>
+            <strong>{project.development.milestone}</strong>
+          </p>
+        )}
         <p 
           className={clsx(
             "relative w-full text-sm font-light text-pretty truncate transition-all duration-500 ease-in-out",
@@ -137,7 +143,7 @@ export function PortfolioCardIsland ({ project, children }: PortfolioProps) {
       href={project.url}
       target="_blank"
       rel="noopener noreferrer"
-      className={style.container}
+      className={clsx(style.container, project.development && style.withDevelopment)}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       aria-label={`View ${project.name} project from ${project.companyName}`}

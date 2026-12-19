@@ -106,3 +106,25 @@
   flex-wrap: nowrap;
   animation: scrollX 10s linear infinite;
 }
+
+.withDevelopment {
+  height: 370px;
+}
+
+.development {
+  flex: none;
+  display: grid;
+  gap: 0.125rem;
+  color: #d4d4d8;
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.development strong {
+  color: #fef08a;
+  font-weight: 600;
+}
+
+.expandedDevelopment {
+  padding-inline: 1rem;
+}
