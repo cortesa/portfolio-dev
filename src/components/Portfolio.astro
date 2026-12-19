@@ -17,8 +17,4 @@ import { PortfolioCardIsland } from '@/components/islands/PortfolioCard'
           {project.techs.map((tech: Tech)=><TechPill tech={TECHS[tech]}/>)}
         </PortfolioCardIsland>
       ))}
-
-      {Array.from({ length: (3 - (PORTFOLIO.length % 3)) % 3 }).map(() => (
-        <div />
-      ))}
     </div>

@@ -23,6 +23,16 @@ export const PORTFOLIO: PortfolioProject[] = [
     techs: [ "REACT", "CODEX" ],
   },
   {
+    name: "Last Bastion",
+    companyName: "Personal project",
+    image: "/images/projectCovers/last-bastion.webp",
+    color: "#689E88",
+    url: "https://dreamy-manatee-326dd9.netlify.app/",
+    description:
+      "I built a browser-based arcade defense game with a custom Canvas 2D engine. Choose between cannon, wall, EMP, and regeneration upgrades as enemy waves adapt to your loadout. Play with a mouse, keyboard, or touch.",
+    techs: [ "TYPESCRIPT", "CODEX" ],
+  },
+  {
     name: "Yolorekt",
     companyName:"Yolorekt",
     image: "/images/projectCovers/Yolorekt.png",
