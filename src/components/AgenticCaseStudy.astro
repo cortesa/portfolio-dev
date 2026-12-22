@@ -24,7 +24,7 @@ const { title, description, introduction, caseStudy, path, markdownPath } = page
       </header>
 
       <section class="rounded-3xl border border-white/10 bg-white/5 overflow-hidden mb-10">
-        <img src={caseStudy.image} alt={`${caseStudy.project} game cover`} class="w-full aspect-video object-cover" style={{ "view-transition-name": coverTransitionName(caseStudy.project) }} width="1671" height="941" />
+        <img src={caseStudy.image} alt={`${caseStudy.project} game cover`} class="w-full aspect-video object-cover" data-cover-transition={coverTransitionName(caseStudy.project)} style={{ "view-transition-name": coverTransitionName(caseStudy.project) }} width="1671" height="941" />
         <div class="p-5 sm:p-8">
           <h2 class="text-2xl sm:text-3xl font-semibold mb-3">{caseStudy.title}</h2>
           <p class="text-neutral-300 leading-relaxed">{caseStudy.summary}</p>
@@ -79,7 +79,7 @@ const { title, description, introduction, caseStudy, path, markdownPath } = page
       <p class="text-lg leading-relaxed text-neutral-300">{caseStudy.conclusion}</p>
       <div class="flex flex-wrap gap-5 mt-7 text-sm">
         <a href="/#portfolio" data-back-to-portfolio class="text-yellow-300 hover:underline">Back to portfolio</a>
-        <a href={markdownPath} class="text-neutral-400 hover:underline">Read this case study in Markdown</a>
+        <a href={markdownPath} data-astro-reload class="text-neutral-400 hover:underline">Read this case study in Markdown</a>
         <a href={peer.path} class="text-yellow-300 hover:underline">Read the {peer.caseStudy.project} case study →</a>
       </div>
     </article>
@@ -110,12 +110,13 @@ const { title, description, introduction, caseStudy, path, markdownPath } = page
     return history.length > 1 && isPortfolio(document.referrer)
   }
 
-  for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-back-to-portfolio]")) {
-    link.addEventListener("click", event => {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-      if (!canReturnToPortfolio()) return
-      event.preventDefault()
-      history.back()
-    })
-  }
+  // The Astro router swaps page content, so handle both current and future links.
+  document.addEventListener("click", event => {
+    if (!(event.target instanceof Element)) return
+    const link = event.target.closest("a[data-back-to-portfolio]")
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    if (!canReturnToPortfolio()) return
+    event.preventDefault()
+    history.back()
+  }, { capture: true })
 </script>

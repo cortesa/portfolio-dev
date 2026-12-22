@@ -1,5 +1,6 @@
 ---
 import "@fontsource-variable/onest"
+import { ClientRouter } from "astro:transitions"
 import Header from "../components/Header.astro"
 import { PROFILE } from "../contents/profile"
 import { publicProfileSchema } from "../lib/publicProfile"
@@ -21,6 +22,7 @@ const canonical = new URL(canonicalPath, PROFILE.site).href
 <html lang="en">
   <head>
   <meta charset="UTF-8" />
+  <ClientRouter fallback="none" />
 
   <meta property="og:title" content={title}>
   <meta name="twitter:title" content={title}>
@@ -62,12 +64,8 @@ const canonical = new URL(canonicalPath, PROFILE.site).href
 </html>
 
 <style is:global>
-  /* Native shared-element transitions between same-origin static pages. */
+  /* Astro routes between static HTML pages using native shared-element transitions. */
   @media (prefers-reduced-motion: no-preference) {
-    @view-transition {
-      navigation: auto;
-    }
-
     ::view-transition-group(root) {
       animation-duration: 180ms;
     }
@@ -90,11 +88,11 @@ const canonical = new URL(canonicalPath, PROFILE.site).href
       z-index: 1;
     }
 
-    /* For a matched pair the incoming snapshot alone travels between bounds.
-       The two snapshots are identical art; cross-fading them creates a ghost. */
+    /* The selected cover is one opaque image, never two blended captures. */
     ::view-transition-old(molelings-cover),
     ::view-transition-old(last-bastion-cover) {
       animation: none;
+      visibility: hidden;
       opacity: 0;
       mix-blend-mode: normal;
     }
@@ -110,20 +108,25 @@ const canonical = new URL(canonicalPath, PROFILE.site).href
       object-position: top;
     }
 
-    /* An unpaired cover uses its normal short fade; shared pairs stay opaque. */
-    ::view-transition-old(molelings-cover):only-child,
-    ::view-transition-old(last-bastion-cover):only-child {
-      animation: page-hide 180ms ease-out both;
+    /* On return use the existing full-size cover, not an enlarged thumbnail. */
+    :root[data-cover-direction="return"]::view-transition-old(molelings-cover),
+    :root[data-cover-direction="return"]::view-transition-old(last-bastion-cover) {
+      visibility: visible;
+      opacity: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
     }
 
-    ::view-transition-new(molelings-cover):only-child,
-    ::view-transition-new(last-bastion-cover):only-child {
-      animation: page-reveal 180ms ease-out both;
+    :root[data-cover-direction="return"]::view-transition-new(molelings-cover),
+    :root[data-cover-direction="return"]::view-transition-new(last-bastion-cover) {
+      visibility: hidden;
+      opacity: 0;
     }
 
-    @keyframes page-hide {
-      from { opacity: 1; }
-      to { opacity: 0; }
+    :root:active-view-transition {
+      scroll-behavior: auto;
     }
 
     @keyframes page-reveal {
@@ -155,3 +158,35 @@ const canonical = new URL(canonicalPath, PROFILE.site).href
   }
 }
 </style>
+
+<script>
+  import type { TransitionBeforePreparationEvent, TransitionBeforeSwapEvent } from "astro:transitions/client"
+
+  let sharedCover: string | undefined
+  let direction: "entry" | "return" | undefined
+
+  function caseCover(pathname: string) {
+    const path = pathname.replace(/\/$/, "")
+    if (path === "/agentic-engineering/molelings") return "molelings-cover"
+    if (path === "/agentic-engineering") return "last-bastion-cover"
+  }
+
+  function selectCover(root: Document, cover: string | undefined) {
+    if (direction) root.documentElement.dataset.coverDirection = direction
+    else delete root.documentElement.dataset.coverDirection
+    for (const image of root.querySelectorAll<HTMLImageElement>("[data-cover-transition]")) {
+      image.style.viewTransitionName = image.dataset.coverTransition === cover ? cover ?? "none" : "none"
+    }
+  }
+
+  document.addEventListener("astro:before-preparation", event => {
+    const { from, to } = event as TransitionBeforePreparationEvent
+    sharedCover = from.pathname === "/" ? caseCover(to.pathname) : to.pathname === "/" ? caseCover(from.pathname) : undefined
+    direction = sharedCover ? (to.pathname === "/" ? "return" : "entry") : undefined
+    selectCover(document, sharedCover)
+  })
+
+  document.addEventListener("astro:before-swap", event => {
+    selectCover((event as TransitionBeforeSwapEvent).newDocument, sharedCover)
+  })
+</script>

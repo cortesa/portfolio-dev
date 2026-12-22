@@ -26,8 +26,7 @@
     z-50
   `}
   onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 30
-  5" id="chevron"
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 35" id="chevron"
     fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
     class="w-6 h-12 mx-auto">
     <polyline points="18 15 12 9 6 15" />
@@ -76,21 +75,21 @@
 }
 
 </style>
-<script is:inline>
-  const header = document.getElementById("main-header");
-  const goUpBtn = document.getElementById("go-up-btn");
+<script>
+  let observer: IntersectionObserver | undefined
 
-  const observer = new IntersectionObserver(([ entry ]) => {
-    if (entry.isIntersecting) {
-      goUpBtn.classList.add("opacity-0");
-      goUpBtn.classList.add("scale-0");
-      // chevron.classList.remove('show-go-up');
-    } else {
-      goUpBtn.classList.remove("opacity-0");
-      goUpBtn.classList.remove("scale-0");
-      // chevron.classList.add('show-go-up');
-    }
-  }, { threshold: 0 });
+  function observeHeader() {
+    observer?.disconnect()
+    const header = document.getElementById("main-header")
+    const goUpBtn = document.getElementById("go-up-btn")
+    if (!header || !goUpBtn) return
+    observer = new IntersectionObserver(([ entry ]) => {
+      goUpBtn.classList.toggle("opacity-0", entry.isIntersecting)
+      goUpBtn.classList.toggle("scale-0", entry.isIntersecting)
+    }, { threshold: 0 })
+    observer.observe(header)
+  }
 
-  observer.observe(header);
+  document.addEventListener("astro:page-load", observeHeader)
+  document.addEventListener("astro:before-swap", () => observer?.disconnect())
 </script>
