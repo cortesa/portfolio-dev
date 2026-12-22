@@ -96,15 +96,74 @@
   }
 }
 
+/* Keep the technology chips independent of the card's flex expansion. */
+.techRow {
+  flex: 0 0 42px;
+  width: 100%;
+  height: 42px;
+  min-height: 42px;
+  overflow: hidden;
+  white-space: nowrap;
+  box-sizing: border-box;
+  transition: padding-inline 0.5s ease-in-out;
+}
+
+.expandedTechRow {
+  padding-inline: 1rem;
+}
+
+.techTrack,
+.techGroup {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  flex-wrap: nowrap;
+  width: max-content;
+  height: 42px;
+  gap: 0.5rem;
+}
+
+.techTrack {
+  gap: 0;
+}
+
+.techGroup {
+  padding-right: 0.5rem;
+  box-sizing: content-box;
+}
+
+.techGroup > * {
+  flex: 0 0 auto;
+  height: 42px;
+  min-height: 42px;
+  width: max-content;
+  box-sizing: border-box;
+}
+
 @keyframes scrollX {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
 }
 
 .scrollMarquee {
-  display: flex;
-  flex-wrap: nowrap;
   animation: scrollX 10s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content,
+  .content.expanded,
+  .techRow {
+    transition: none;
+    animation: none;
+  }
+
+  .techRow {
+    overflow-x: auto;
+  }
+
+  .scrollMarquee {
+    animation: none;
+  }
 }
 
 .withDevelopment {

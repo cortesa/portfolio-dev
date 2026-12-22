@@ -7,9 +7,14 @@ import { publicProfileSchema } from "../lib/publicProfile"
 interface Props {
   title: string
   description: string
+  canonicalPath?: string
+  schema?: object
+  markdownPath?: string
+  ogType?: string
 }
 
-const {title, description} = Astro.props
+const { title, description, canonicalPath = "/", schema = publicProfileSchema, markdownPath = "/profile.md", ogType = "profile" } = Astro.props
+const canonical = new URL(canonicalPath, PROFILE.site).href
 ---
 
 <!doctype html>
@@ -23,8 +28,8 @@ const {title, description} = Astro.props
   <meta property="og:description" content={description}>
   <meta name="twitter:description" content={description}>
 
-  <meta property="og:url" content={PROFILE.site + "/"}/>
-  <meta name="twitter:url" content={PROFILE.site + "/"}>
+  <meta property="og:url" content={canonical}/>
+  <meta name="twitter:url" content={canonical}>
 
   <meta property="og:image" content={PROFILE.site + "/images/previewCard.png"}>
   <meta name="twitter:image" content={PROFILE.site + "/images/previewCard.png"}>
@@ -32,11 +37,11 @@ const {title, description} = Astro.props
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="675">
 
-  <meta property="og:type" content="profile">
-  <link rel="canonical" href={PROFILE.site + "/"} />
-  <link rel="alternate" type="text/markdown" href="/profile.md" title="Professional profile (Markdown)" />
+  <meta property="og:type" content={ogType}>
+  <link rel="canonical" href={canonical} />
+  <link rel="alternate" type="text/markdown" href={markdownPath} title="Page content (Markdown)" />
   <link rel="alternate" type="text/plain" href="/llms.txt" title="AI-readable site index" />
-  <script type="application/ld+json" set:html={JSON.stringify(publicProfileSchema).replace(/</g, "\\u003c")} />
+  <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, "\\u003c")} />
 
   <meta name="twitter:card" content="summary_large_image">
 
@@ -57,6 +62,76 @@ const {title, description} = Astro.props
 </html>
 
 <style is:global>
+  /* Native shared-element transitions between same-origin static pages. */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+      navigation: auto;
+    }
+
+    ::view-transition-group(root) {
+      animation-duration: 180ms;
+    }
+
+    /* Fade the new page over the old one; the shared cover stays opaque. */
+    ::view-transition-old(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+
+    ::view-transition-new(root) {
+      animation: page-reveal 180ms ease-out both;
+      mix-blend-mode: normal;
+    }
+
+    ::view-transition-group(molelings-cover),
+    ::view-transition-group(last-bastion-cover) {
+      animation-duration: 480ms;
+      animation-timing-function: cubic-bezier(0.35, 0, 0.2, 1);
+      z-index: 1;
+    }
+
+    /* For a matched pair the incoming snapshot alone travels between bounds.
+       The two snapshots are identical art; cross-fading them creates a ghost. */
+    ::view-transition-old(molelings-cover),
+    ::view-transition-old(last-bastion-cover) {
+      animation: none;
+      opacity: 0;
+      mix-blend-mode: normal;
+    }
+
+    ::view-transition-new(molelings-cover),
+    ::view-transition-new(last-bastion-cover) {
+      animation: none;
+      opacity: 1;
+      mix-blend-mode: normal;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+    }
+
+    /* An unpaired cover uses its normal short fade; shared pairs stay opaque. */
+    ::view-transition-old(molelings-cover):only-child,
+    ::view-transition-old(last-bastion-cover):only-child {
+      animation: page-hide 180ms ease-out both;
+    }
+
+    ::view-transition-new(molelings-cover):only-child,
+    ::view-transition-new(last-bastion-cover):only-child {
+      animation: page-reveal 180ms ease-out both;
+    }
+
+    @keyframes page-hide {
+      from { opacity: 1; }
+      to { opacity: 0; }
+    }
+
+    @keyframes page-reveal {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  }
+
   :root{
     color-scheme: light dark;
     --main-max-width: 740px;

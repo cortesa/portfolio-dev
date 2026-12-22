@@ -1,0 +1,88 @@
+---
+import Layout from "../layouts/Layout.astro"
+import { coverTransitionName } from "../lib/projectTransition"
+import Footer from "./Footer.astro"
+import { agenticEngineeringSchema, type AgenticPage } from "../contents/agenticEngineering"
+
+interface Props {
+  page: AgenticPage
+  peer: AgenticPage
+}
+
+const { page, peer } = Astro.props
+const { title, description, introduction, caseStudy, path, markdownPath } = page
+---
+
+<Layout title={`${title} | Cortesa`} description={description} canonicalPath={path} schema={agenticEngineeringSchema(page)} markdownPath={markdownPath} ogType="article">
+  <main class="px-5 sm:px-10 mx-auto w-full max-w-[820px] text-white">
+    <article class="mt-12 mb-16">
+      <a href="/#portfolio" class="inline-flex items-center gap-2 text-sm text-yellow-300 hover:underline">← Back to portfolio</a>
+      <header class="mt-8 mb-10">
+        <p class="uppercase tracking-widest text-xs font-semibold text-yellow-300 mb-4">Engineering practice · Case study</p>
+        <h1 class="text-4xl sm:text-5xl font-bold tracking-tight mb-5">{title}</h1>
+        <p class="text-lg text-neutral-300 leading-relaxed">{introduction}</p>
+      </header>
+
+      <section class="rounded-3xl border border-white/10 bg-white/5 overflow-hidden mb-10">
+        <img src={caseStudy.image} alt={`${caseStudy.project} game cover`} class="w-full aspect-video object-cover" style={{ "view-transition-name": coverTransitionName(caseStudy.project) }} width="1671" height="941" />
+        <div class="p-5 sm:p-8">
+          <h2 class="text-2xl sm:text-3xl font-semibold mb-3">{caseStudy.title}</h2>
+          <p class="text-neutral-300 leading-relaxed">{caseStudy.summary}</p>
+          <p class="mt-4 text-sm text-yellow-300">{caseStudy.credit}</p>
+          <a href={caseStudy.url} class="inline-flex items-center gap-3 mt-6 rounded-xl bg-yellow-300 text-neutral-950 px-5 py-3 font-bold shadow-lg shadow-yellow-300/20 hover:bg-yellow-200 focus-visible:outline focus-visible:outline-offset-4 focus-visible:outline-yellow-300 transition-colors" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="21" height="21" aria-hidden="true"><path d="M7 4.5v15l12-7.5L7 4.5z"/></svg>
+            Play {caseStudy.project}
+            <span aria-hidden="true" class="text-lg">↗</span>
+          </a>
+        </div>
+      </section>
+
+      <section aria-labelledby="outcomes" class="mb-12">
+        <h2 id="outcomes" class="text-2xl font-semibold mb-5">Measured and observed outcomes</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {caseStudy.metrics.map(metric => (
+            <div class="rounded-2xl p-4 bg-white/5 border border-white/10">
+              <p class="text-3xl text-yellow-300 font-semibold">{metric.value}</p>
+              <p class="mt-2 font-semibold">{metric.label}</p>
+              <p class="mt-2 text-sm leading-relaxed text-neutral-400">{metric.detail}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="workflow" class="mb-12">
+        <h2 id="workflow" class="text-2xl font-semibold mb-5">Human decisions and delegated implementation</h2>
+        <ol class="space-y-4">
+          {caseStudy.workflow.map((step, index) => (
+            <li class="rounded-2xl border border-white/10 bg-white/5 p-5 sm:p-6">
+              <h3 class="font-semibold text-lg mb-4"><span class="text-yellow-300 mr-3">{String(index + 1).padStart(2, "0")}</span>{step.title}</h3>
+              <div class="grid sm:grid-cols-2 gap-4 text-neutral-300 leading-relaxed">
+                <div><p class="text-white font-semibold mb-1">My role</p><p>{step.human}</p></div>
+                <div><p class="text-white font-semibold mb-1">Agent role</p><p>{step.agent}</p></div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="rounded-2xl border border-yellow-300/20 bg-yellow-300/5 p-5 sm:p-8 mb-10" aria-labelledby="example">
+        <p class="uppercase tracking-widest text-xs font-semibold text-yellow-300 mb-3">Real-world example</p>
+        <h2 id="example" class="text-2xl font-semibold mb-5">{caseStudy.example.title}</h2>
+        <dl class="space-y-4 text-neutral-300 leading-relaxed">
+          <div><dt class="text-white font-semibold">Problem</dt><dd>{caseStudy.example.problem}</dd></div>
+          <div><dt class="text-white font-semibold">Decision</dt><dd>{caseStudy.example.decision}</dd></div>
+          <div><dt class="text-white font-semibold">Implementation</dt><dd>{caseStudy.example.implementation}</dd></div>
+          <div><dt class="text-white font-semibold">Validation</dt><dd>{caseStudy.example.validation}</dd></div>
+        </dl>
+      </section>
+
+      <p class="text-lg leading-relaxed text-neutral-300">{caseStudy.conclusion}</p>
+      <div class="flex flex-wrap gap-5 mt-7 text-sm">
+        <a href="/#portfolio" class="text-yellow-300 hover:underline">Back to portfolio</a>
+        <a href={markdownPath} class="text-neutral-400 hover:underline">Read this case study in Markdown</a>
+        <a href={peer.path} class="text-yellow-300 hover:underline">Read the {peer.caseStudy.project} case study →</a>
+      </div>
+    </article>
+    <Footer />
+  </main>
+</Layout>
