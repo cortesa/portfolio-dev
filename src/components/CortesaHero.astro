@@ -78,12 +78,15 @@ import ContactMe from './Contact.astro'
   />
 
 <script>
-  for (const element of document.querySelectorAll<HTMLElement>("[data-experience-start-year]")) {
-    const startYear = Number(element.dataset.experienceStartYear)
-    const years = new Date().getFullYear() - startYear
-
-    if (Number.isInteger(years) && years > 0) {
-      element.textContent = `I have ${years} ${years === 1 ? "year" : "years"} of experience building websites and apps.`
+  function updateExperience() {
+    for (const element of document.querySelectorAll<HTMLElement>("[data-experience-start-year]")) {
+      const startYear = Number(element.dataset.experienceStartYear)
+      const years = new Date().getFullYear() - startYear
+      if (Number.isInteger(years) && years > 0) {
+        element.textContent = `I have ${years} ${years === 1 ? "year" : "years"} of experience building websites and apps.`
+      }
     }
   }
+
+  document.addEventListener("astro:page-load", updateExperience)
 </script>

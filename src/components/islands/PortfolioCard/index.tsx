@@ -46,6 +46,7 @@ export function PortfolioCardIsland ({ project, children }: PortfolioProps) {
           alt={`${project.name} project preview`}
           className={`h-[150px] min-h-[150px] w-full object-cover object-top`}
           loading="lazy"
+          data-cover-transition={project.caseStudyPath ? coverTransitionName(project.name) : undefined}
           style={project.caseStudyPath ? { viewTransitionName: coverTransitionName(project.name) } : undefined}
           onError={(e) => {
             e.currentTarget.src = "/images/projectCovers/fallback.png"
