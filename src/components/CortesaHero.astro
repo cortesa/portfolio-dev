@@ -1,5 +1,6 @@
 ---
 import Badge from './Badge.astro'
+import { PROFILE, experienceSummary } from '../contents/profile'
 
 import ContactMe from './Contact.astro'
 ---
@@ -18,7 +19,7 @@ import ContactMe from './Contact.astro'
       pl-32 lg:pl-16
     `}
     >
-    Hey!, I'm Cortesa <Badge class="pl-0">Open to Work</Badge>
+    Hey!, I'm {PROFILE.name} <Badge class="pl-0">Open to Work</Badge>
   </h1>
       <div class="relative text-2xl text-pretty">
         <div class="absolute top-0 left-[-20px] pl-16 pr-6  w-full h-full bg-black/35 blur-xl z-0"/>
@@ -33,7 +34,7 @@ import ContactMe from './Contact.astro'
         pb-4 
         z-10
         `}>
-        <span data-experience-start-year="2017">I've been building websites and apps since 2017.</span> Over the past year, I've built AI agent workflows to automate development tasks. I focus on building maintainable apps and modernizing legacy code.
+        <span data-experience-start-year={PROFILE.experienceStartYear}>{experienceSummary}</span> {PROFILE.agenticWork} {PROFILE.focus}
       </h2>
         <h2 class={`
         relative 
@@ -45,7 +46,7 @@ import ContactMe from './Contact.astro'
         pb-8
         z-10
         `}>
-        Driven by problem-solving and team collaboration, I bring proactive ideas that improve both the codebase and the user experience.
+        {PROFILE.collaboration}
       </h2>
         <h2 class={`
         relative 
@@ -72,16 +73,17 @@ import ContactMe from './Contact.astro'
     z-[-1]
     rounded-full md:rounded-none
     `}
-  src="./images/cortesa_avatar_cropped.png"
+  src={PROFILE.image}
+  alt="Portrait of Cortesa"
   />
 
 <script>
-  for (const element of document.querySelectorAll<HTMLElement>('[data-experience-start-year]')) {
+  for (const element of document.querySelectorAll<HTMLElement>("[data-experience-start-year]")) {
     const startYear = Number(element.dataset.experienceStartYear)
     const years = new Date().getFullYear() - startYear
 
     if (Number.isInteger(years) && years > 0) {
-      element.textContent = `I have ${years} ${years === 1 ? 'year' : 'years'} of experience building websites and apps.`
+      element.textContent = `I have ${years} ${years === 1 ? "year" : "years"} of experience building websites and apps.`
     }
   }
 </script>

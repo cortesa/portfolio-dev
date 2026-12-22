@@ -1,5 +1,6 @@
 ---
 import SocialPill from "./SocialPill.astro"
+import { PROFILE } from "../contents/profile"
 import LinkedInIcon from '../icons/LinkedIn.astro'
 import GithubIcon from '../icons/Github.astro'
 ---
@@ -12,11 +13,11 @@ ${Astro.props.class}
     justify-center 
     gap-4
     `}>
-        <SocialPill href="https://linkedin.com/in/cortesa74">
+        <SocialPill href={PROFILE.links.linkedin}>
           <LinkedInIcon class="size-6" aria-hidden="true"/>
           LinkedIn
         </SocialPill>
-        <SocialPill href="https://github.com/cortesa">
+        <SocialPill href={PROFILE.links.github}>
           <GithubIcon class="size-6" aria-hidden="true"/>
           Github
         </SocialPill>
