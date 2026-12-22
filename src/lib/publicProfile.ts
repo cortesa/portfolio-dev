@@ -1,4 +1,5 @@
 import { TECHS } from "../const/techs"
+import { AGENTIC_CASE_STUDIES } from "../contents/agenticEngineering"
 import { EXPERIENCE } from "../contents/experience"
 import { LAB_PROJECTS } from "../contents/labProjects"
 import { PORTFOLIO } from "../contents/portfolio"
@@ -42,6 +43,13 @@ export function renderLlmsText() {
     `- [Portfolio website](${absolute("/")}): Human-readable source of the profile.`,
     `- [Work experience](${absolute("/#experience")}): Roles, responsibilities and technologies.`,
     "",
+    "## Agentic engineering",
+    "",
+    ...AGENTIC_CASE_STUDIES.flatMap(page => [
+      `- [${page.caseStudy.project} case study](${absolute(page.path)}): ${page.description}`,
+      `- [${page.caseStudy.project} case study in Markdown](${absolute(page.markdownPath)}): Human decisions, delegated work and verified outcomes.`,
+    ]),
+    "",
     "## Projects",
     "",
     ...PORTFOLIO.filter(project => project.url).map(project => `- [${project.name}](${project.url}): ${project.description}`),
@@ -80,6 +88,10 @@ export function renderProfileMarkdown() {
     if (role.link) lines.push(`- [${role.linkLabel ?? "Company"}](${role.link})`, "")
   }
 
+  lines.push("## Agentic engineering", "")
+  for (const page of AGENTIC_CASE_STUDIES) {
+    lines.push(`- [${page.caseStudy.project} case study](${absolute(page.path)}): ${page.description}`, `- [${page.caseStudy.project} case study in Markdown](${absolute(page.markdownPath)})`, "")
+  }
   lines.push("## Featured projects", "")
   for (const project of PORTFOLIO) {
     lines.push(`### ${project.name}`, "", `Context: ${project.companyName}`, "", project.description, "")

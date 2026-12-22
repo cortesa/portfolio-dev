@@ -6,6 +6,7 @@ export type PortfolioProject = {
   image: string
   color: string
   url?: string
+  caseStudyPath?: string
   description: string
   development?: { credit: string; milestone: string }
   techs: (keyof typeof TECHS)[]
@@ -23,6 +24,7 @@ export const PORTFOLIO: PortfolioProject[] = [
     image: "/images/projectCovers/molelings.webp",
     color: "#7C6BB3",
     url: "https://molelings.cortesa.net/",
+    caseStudyPath: "/agentic-engineering/molelings/",
     description:
       "I built a mobile-first puzzle game inspired by Lemmings, with a custom Canvas 2D engine, destructible terrain, and pixel-based water simulation. Play through three worlds with portrait levels and touch controls designed for phones.",
     techs: [ "REACT", "CODEX" ],
@@ -37,6 +39,7 @@ export const PORTFOLIO: PortfolioProject[] = [
     image: "/images/projectCovers/last-bastion.webp",
     color: "#689E88",
     url: "https://dreamy-manatee-326dd9.netlify.app/",
+    caseStudyPath: "/agentic-engineering/",
     description:
       "I built a browser-based arcade defense game with a custom Canvas 2D engine. Choose between cannon, wall, EMP, and regeneration upgrades as enemy waves adapt to your loadout. Play with a mouse, keyboard, or touch.",
     techs: [ "TYPESCRIPT", "CODEX" ],
